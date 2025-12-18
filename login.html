@@ -1,0 +1,274 @@
+{% extends "base.html" %}
+
+{% block title %}Login - Loan Prediction Hub{% endblock %}
+
+{% block header %}
+{# Hide header on login page #}
+{% endblock %}
+
+{% block content %}
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    html, body {
+        height: 100%;
+        width: 100%;
+    }
+
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        margin: 0;
+    }
+
+    .login-wrapper {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 80px;
+        max-width: 1200px;
+        width: 90%;
+        padding: 40px;
+    }
+
+    .brand-panel {
+        flex: 1;
+        color: white;
+        max-width: 500px;
+    }
+
+    .brand-panel h1 {
+        font-size: 56px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        line-height: 1.1;
+        letter-spacing: -1px;
+        color: white;
+    }
+
+    .brand-panel p {
+        font-size: 18px;
+        font-weight: 300;
+        opacity: 0.95;
+        color: white;
+        line-height: 1.6;
+    }
+
+    .login-card {
+        background: white;
+        border-radius: 20px;
+        padding: 50px 55px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        width: 100%;
+        max-width: 480px;
+    }
+
+    .login-card h2 {
+        font-size: 36px;
+        color: #000000;
+        margin-bottom: 10px;
+        font-weight: 700;
+    }
+
+    .subtitle {
+        color: #666666;
+        font-size: 15px;
+        margin-bottom: 30px;
+        font-weight: 400;
+    }
+
+    form {
+        display: flex;
+        flex-direction: column;
+    }
+
+    label {
+        font-size: 15px;
+        font-weight: 600;
+        color: #000000;
+        margin-bottom: 8px;
+        margin-top: 15px;
+    }
+
+    label:first-of-type {
+        margin-top: 0;
+    }
+
+    input {
+        width: 100%;
+        padding: 15px 16px;
+        border: 2px solid #e0e0e0;
+        border-radius: 10px;
+        font-size: 15px;
+        transition: all 0.3s ease;
+        font-family: inherit;
+        background: #f8f8f8;
+        min-height: 52px;
+        margin-bottom: 5px;
+    }
+
+    input:focus {
+        outline: none;
+        border-color: #2a5298;
+        box-shadow: 0 0 0 4px rgba(42, 82, 152, 0.1);
+        background: white;
+    }
+
+    input::placeholder {
+        color: #999;
+    }
+
+    button[type="submit"] {
+        width: 100%;
+        padding: 15px 20px;
+        background: linear-gradient(135deg, #2a5298 0%, #1e3c72 100%);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 17px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-top: 25px;
+        min-height: 52px;
+    }
+
+    button[type="submit"]:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 30px rgba(42, 82, 152, 0.4);
+    }
+
+    button[type="submit"]:active {
+        transform: translateY(-1px);
+    }
+
+    @media (max-width: 1200px) {
+        .login-wrapper {
+            gap: 60px;
+        }
+
+        .brand-panel h1 {
+            font-size: 48px;
+        }
+
+        .login-card h2 {
+            font-size: 32px;
+        }
+    }
+
+    @media (max-width: 992px) {
+        .login-wrapper {
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .brand-panel {
+            text-align: center;
+            max-width: 100%;
+        }
+
+        .brand-panel h1 {
+            font-size: 40px;
+        }
+
+        .login-card {
+            max-width: 500px;
+        }
+
+        .login-card h2 {
+            font-size: 28px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .login-wrapper {
+            width: 95%;
+            padding: 20px;
+        }
+
+        .brand-panel h1 {
+            font-size: 32px;
+        }
+
+        .brand-panel p {
+            font-size: 16px;
+        }
+
+        .login-card {
+            padding: 35px 30px;
+        }
+
+        .login-card h2 {
+            font-size: 24px;
+        }
+
+        input,
+        button[type="submit"] {
+            min-height: 48px;
+            font-size: 14px;
+        }
+    }
+</style>
+
+<div class="login-wrapper">
+    <div class="brand-panel">
+        <h1>LOAN PREDICTION HUB</h1>
+        <p>Hub of light, guiding every loan right</p>
+    </div>
+    <div class="login-card">
+        <h2>Welcome back</h2>
+        <p class="subtitle">Use your registered email or user ID to sign in.</p>
+        <form id="loginForm" method="POST" action="{{ url_for('login') }}">
+            <label for="userId">User ID / Email</label>
+            <input type="text" id="userId" name="user_id" placeholder="you@bank.com" required autofocus>
+
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Enter password" required>
+
+            <button type="submit">Sign in</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    const loginForm = document.getElementById('loginForm');
+    
+    loginForm.addEventListener('submit', (event) => {
+        // Check if we're doing client-side validation
+        const userId = document.getElementById('userId').value.trim();
+        const password = document.getElementById('password').value.trim();
+
+        // Optional: Add client-side validation
+        const validUsers = [
+            { id: 'gopika', pass: '123' }
+        ];
+
+        const authenticated = validUsers.some(user => user.id === userId && user.pass === password);
+
+        if (!authenticated) {
+            event.preventDefault();
+            alert('Invalid credentials. Try again or contact support.');
+            return false;
+        }
+        
+        // If authenticated, let the form submit normally to Flask
+        // Or you can handle it with JavaScript:
+        // event.preventDefault();
+        // window.location.href = "{{ url_for('loan_form') }}";
+    });
+</script>
+
+{% endblock %}
+
+{% block footer %}
+{# Hide footer on login page #}
+{% endblock %}

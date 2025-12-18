@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Bank Loan Approval System{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    {% block header %}
+    <div class="header">
+        <div class="logo">
+            <i class="fas fa-university"></i> BankLoanPro
+        </div>
+        <div class="user-info">
+            {% if session.get('logged_in') %}
+            <span>Welcome, {{ session.get('user_id', 'User') }}</span>
+            <a href="{{ url_for('logout') }}" class="btn" style="width: auto; padding: 8px 16px;">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+            {% endif %}
+        </div>
+    </div>
+    {% endblock %}
+
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+
+    {% block footer %}
+    <footer style="text-align: center; padding: 20px; color: white; margin-top: auto;">
+        <p>Bank Loan Approval System &copy; 2024 | 
+            <a href="/spark-ui" target="_blank" style="color: #3498db; text-decoration: none;">
+                <i class="fas fa-chart-line"></i> Spark Dashboard
+            </a>
+        </p>
+    </footer>
+    {% endblock %}
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+    
+    {% block scripts %}{% endblock %}
+</body>
+</html>

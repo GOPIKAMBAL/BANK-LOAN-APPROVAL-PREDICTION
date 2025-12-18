@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">Loan Application Dashboard</h4>
+                </div>
+                <div class="card-body">
+                    <div class="text-center mb-4">
+                        <h3>Welcome to the Loan Application System</h3>
+                        <p class="lead">Start a new loan application or view your existing applications</p>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-file-alt fa-4x text-primary mb-3"></i>
+                                    <h5 class="card-title">New Application</h5>
+                                    <p class="card-text">Start a new loan application</p>
+                                    <a href="{{ url_for('loan_form') }}" class="btn btn-primary">Begin Application</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-history fa-4x text-success mb-3"></i>
+                                    <h5 class="card-title">View Applications</h5>
+                                    <p class="card-text">Check your application status</p>
+                                    <a href="#" class="btn btn-outline-secondary">View History</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="alert alert-info mt-4">
+                        <h5><i class="fas fa-info-circle"></i> Application Tips</h5>
+                        <ul class="mb-0">
+                            <li>Have your personal and financial information ready before starting</li>
+                            <li>You can save your progress and come back later</li>
+                            <li>Typical approval time is 2-3 business days</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Any additional JavaScript for the dashboard can go here
+    document.addEventListener('DOMContentLoaded', function() {
+        console.log('Loan dashboard loaded');
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,457 @@
+{% extends "base.html" %}
+
+{% block title %}Loan Application - Bank Loan System{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <h1 style="color: white; text-align: center; margin-bottom: 30px;">
+        <i class="fas fa-file-alt"></i> Loan Application Form
+    </h1>
+    
+    {% if error %}
+    <div class="alert alert-error" style="max-width: 1200px; margin: 0 auto 20px;">
+        <i class="fas fa-exclamation-triangle"></i> {{ error }}
+    </div>
+    {% endif %}
+    
+    <form id="loanApplicationForm" method="POST" action="{{ url_for('application') }}">
+        
+        <!-- Section 1: Personal Information -->
+        <div class="section-card">
+            <h2 class="section-title">
+                <i class="fas fa-user-circle"></i> Personal Information
+            </h2>
+            <div class="form-grid">
+                <div class="form-field">
+                    <label for="age">Age *</label>
+                    <input type="number" 
+                           id="age" 
+                           name="age" 
+                           class="form-control" 
+                           min="18" 
+                           max="70" 
+                           required
+                           data-tooltip="Applicant must be between 18 and 70 years">
+                </div>
+                
+                <div class="form-field">
+                    <label for="gender">Gender</label>
+                    <select id="gender" name="gender" class="form-control">
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-field">
+                    <label for="marital_status">Marital Status</label>
+                    <select id="marital_status" name="marital_status" class="form-control">
+                        <option value="Single">Single</option>
+                        <option value="Married">Married</option>
+                        <option value="Divorced">Divorced</option>
+                        <option value="Widowed">Widowed</option>
+                    </select>
+                </div>
+                
+                <div class="form-field">
+                    <label for="dependents">Number of Dependents</label>
+                    <input type="number" 
+                           id="dependents" 
+                           name="dependents" 
+                           class="form-control" 
+                           min="0" 
+                           max="10"
+                           value="0">
+                </div>
+                
+                <div class="form-field">
+                    <label for="education">Education Level *</label>
+                    <select id="education" name="education" class="form-control" required>
+                        <option value="">Select Education</option>
+                        <option value="Graduate">Graduate</option>
+                        <option value="Post-Graduate">Post-Graduate</option>
+                        <option value="Under-Graduate">Under-Graduate</option>
+                        <option value="High School">High School</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-field">
+                    <label for="employment">Employment Status *</label>
+                    <select id="employment" name="employment" class="form-control" required>
+                        <option value="">Select Employment</option>
+                        <option value="Salaried">Salaried</option>
+                        <option value="Self-Employed">Self-Employed</option>
+                        <option value="Business">Business</option>
+                        <option value="Retired">Retired</option>
+                        <option value="Student">Student</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Section 2: Income & Financial Stability -->
+        <div class="section-card">
+            <h2 class="section-title">
+                <i class="fas fa-money-bill-wave"></i> Income & Financial Details
+            </h2>
+            <div class="form-grid">
+                <div class="form-field">
+                    <label for="monthly_income">Monthly Income (₹) *</label>
+                    <input type="number" 
+                           id="monthly_income" 
+                           name="monthly_income" 
+                           class="form-control" 
+                           min="10000" 
+                           max="1000000" 
+                           required
+                           placeholder="e.g., 50000">
+                </div>
+                
+                <div class="form-field">
+                    <label for="co_applicant_income">Co-applicant Monthly Income (₹)</label>
+                    <input type="number" 
+                           id="co_applicant_income" 
+                           name="co_applicant_income" 
+                           class="form-control" 
+                           min="0" 
+                           max="1000000"
+                           placeholder="Optional">
+                </div>
+                
+                <div class="form-field">
+                    <label for="employment_years">Employment Duration (Years) *</label>
+                    <input type="number" 
+                           id="employment_years" 
+                           name="employment_years" 
+                           class="form-control" 
+                           min="0" 
+                           max="50" 
+                           step="0.5"
+                           required
+                           placeholder="e.g., 3.5">
+                </div>
+                
+                <div class="form-field">
+                    <label for="existing_emi">Existing EMIs / Liabilities (₹)</label>
+                    <input type="number" 
+                           id="existing_emi" 
+                           name="existing_emi" 
+                           class="form-control" 
+                           min="0" 
+                           max="100000"
+                           placeholder="Monthly EMI amount">
+                </div>
+                
+                <div class="form-field">
+                    <label for="savings">Savings Account Balance</label>
+                    <select id="savings" name="savings" class="form-control">
+                        <option value="Low">Low (< ₹50,000)</option>
+                        <option value="Medium">Medium (₹50,000 - ₹5,00,000)</option>
+                        <option value="High">High (> ₹5,00,000)</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Section 3: Loan Details -->
+        <div class="section-card">
+            <h2 class="section-title">
+                <i class="fas fa-hand-holding-usd"></i> Loan Details
+            </h2>
+            <div class="form-grid">
+                <div class="form-field">
+                    <label for="loan_amount">Loan Amount Requested (₹) *</label>
+                    <input type="number" 
+                           id="loan_amount" 
+                           name="loan_amount" 
+                           class="form-control" 
+                           min="10000" 
+                           max="50000000" 
+                           required
+                           placeholder="e.g., 500000">
+                    <small style="color: #7f8c8d;">EMI: <span id="emi_display">₹0.00 per month</span></small>
+                </div>
+                
+                <div class="form-field">
+                    <label for="loan_duration">Loan Duration (Years) *</label>
+                    <input type="number" 
+                           id="loan_duration" 
+                           name="loan_duration" 
+                           class="form-control" 
+                           min="1" 
+                           max="30" 
+                           required
+                           placeholder="e.g., 5">
+                </div>
+                
+                <div class="form-field">
+                    <label for="loan_purpose">Loan Purpose</label>
+                    <select id="loan_purpose" name="loan_purpose" class="form-control">
+                        <option value="Home">Home Loan</option>
+                        <option value="Car">Car Loan</option>
+                        <option value="Education">Education Loan</option>
+                        <option value="Personal">Personal Loan</option>
+                        <option value="Business">Business Loan</option>
+                        <option value="Medical">Medical Loan</option>
+                    </select>
+                </div>
+                
+                <div class="form-field">
+                    <label for="interest_rate">Expected Interest Rate (%)</label>
+                    <input type="number" 
+                           id="interest_rate" 
+                           name="interest_rate" 
+                           class="form-control" 
+                           min="5" 
+                           max="20" 
+                           step="0.1"
+                           value="9.0"
+                           placeholder="e.g., 9.0">
+                </div>
+                
+                <div class="form-field">
+                    <label for="down_payment">Down Payment (₹)</label>
+                    <input type="number" 
+                           id="down_payment" 
+                           name="down_payment" 
+                           class="form-control" 
+                           min="0" 
+                           max="10000000"
+                           placeholder="Optional">
+                </div>
+            </div>
+        </div>
+        
+        <!-- Section 4: Credit History -->
+        <div class="section-card">
+            <h2 class="section-title">
+                <i class="fas fa-chart-line"></i> Credit History & Risk
+            </h2>
+            <div class="form-grid">
+                <div class="form-field">
+                    <label for="credit_score">Credit Score (300-850) *</label>
+                    <input type="number" 
+                           id="credit_score" 
+                           name="credit_score" 
+                           class="form-control" 
+                           min="300" 
+                           max="850" 
+                           required
+                           value="700">
+                    <small style="color: #7f8c8d;">
+                        <span id="credit_score_status">Good</span>
+                        <i class="fas fa-info-circle" style="margin-left: 5px;"></i>
+                    </small>
+                </div>
+                
+                <div class="form-field">
+                    <label for="loan_history">Past Loan Repayment History</label>
+                    <select id="loan_history" name="loan_history" class="form-control">
+                        <option value="None">No previous loans / First-time borrower</option>
+                        <option value="Excellent">Excellent (No delays)</option>
+                        <option value="Good">Good (1-2 delays)</option>
+                        <option value="Average">Average (3-5 delays)</option>
+                        <option value="Poor">Poor (Multiple delays)</option>
+                    </select>
+                </div>
+                
+                <div class="form-field">
+                    <label for="previous_loans">Number of Previous Loans</label>
+                    <input type="number" 
+                           id="previous_loans" 
+                           name="previous_loans" 
+                           class="form-control" 
+                           min="0" 
+                           max="20"
+                           value="0">
+                </div>
+                
+                <div class="form-field">
+                    <label for="defaults">Any Past Defaults?</label>
+                    <select id="defaults" name="defaults" class="form-control">
+                        <option value="No">No</option>
+                        <option value="Yes">Yes</option>
+                    </select>
+                </div>
+                
+                <div class="form-field">
+                    <label for="outstanding_debts">Current Outstanding Debts (₹)</label>
+                    <input type="number" 
+                           id="outstanding_debts" 
+                           name="outstanding_debts" 
+                           class="form-control" 
+                           min="0" 
+                           max="10000000"
+                           placeholder="Total outstanding amount">
+                </div>
+            </div>
+        </div>
+        
+        <!-- Section 5: Property & Assets -->
+        <div class="section-card">
+            <h2 class="section-title">
+                <i class="fas fa-home"></i> Property & Assets
+            </h2>
+            <div class="form-grid">
+                <div class="form-field">
+                    <label for="property_area">Property Area</label>
+                    <select id="property_area" name="property_area" class="form-control">
+                        <option value="Urban">Urban</option>
+                        <option value="Semi-Urban">Semi-Urban</option>
+                        <option value="Rural">Rural</option>
+                    </select>
+                </div>
+                
+                <div class="form-field">
+                    <label for="property_value">Property Market Value (₹)</label>
+                    <input type="number" 
+                           id="property_value" 
+                           name="property_value" 
+                           class="form-control" 
+                           min="0" 
+                           max="100000000"
+                           placeholder="If applicable">
+                </div>
+                
+                <div class="form-field">
+                    <label for="ownership">Ownership Type</label>
+                    <select id="ownership" name="ownership" class="form-control">
+                        <option value="Owned">Owned</option>
+                        <option value="Rented">Rented</option>
+                        <option value="Leased">Leased</option>
+                        <option value="Parental">Parental</option>
+                    </select>
+                </div>
+                
+                <div class="form-field">
+                    <label for="assets">Assets (Select all that apply)</label>
+                    <select id="assets" name="assets" class="form-control" multiple style="height: 100px;">
+                        <option value="Vehicle">Vehicle</option>
+                        <option value="Land">Land/Plot</option>
+                        <option value="FD">Fixed Deposits</option>
+                        <option value="Insurance">Insurance Policies</option>
+                        <option value="Stocks">Stocks/Shares</option>
+                        <option value="Gold">Gold/Jewelry</option>
+                    </select>
+                    <small style="color: #7f8c8d;">Hold Ctrl/Cmd to select multiple</small>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Section 6: Additional Information -->
+        <div class="section-card">
+            <h2 class="section-title">
+                <i class="fas fa-clipboard-check"></i> Additional Information
+            </h2>
+            <div class="form-grid">
+                <div class="form-field">
+                    <label for="account_type">Bank Account Type</label>
+                    <select id="account_type" name="account_type" class="form-control">
+                        <option value="Savings">Savings Account</option>
+                        <option value="Current">Current Account</option>
+                        <option value="Salary">Salary Account</option>
+                    </select>
+                </div>
+                
+                <div class="form-field">
+                    <label for="account_age">Account Age (Years)</label>
+                    <input type="number" 
+                           id="account_age" 
+                           name="account_age" 
+                           class="form-control" 
+                           min="0" 
+                           max="50" 
+                           step="0.5"
+                           placeholder="e.g., 2.5">
+                </div>
+                
+                <div class="form-field">
+                    <label for="occupation">Occupation Sector</label>
+                    <select id="occupation" name="occupation" class="form-control">
+                        <option value="IT">Information Technology</option>
+                        <option value="Government">Government/PSU</option>
+                        <option value="Manufacturing">Manufacturing</option>
+                        <option value="Service">Service Industry</option>
+                        <option value="Agriculture">Agriculture</option>
+                        <option value="Healthcare">Healthcare</option>
+                        <option value="Education">Education</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-field">
+                    <label for="guarantor">Guarantor Available?</label>
+                    <select id="guarantor" name="guarantor" class="form-control">
+                        <option value="No">No</option>
+                        <option value="Yes">Yes</option>
+                    </select>
+                </div>
+                
+                <div class="form-field">
+                    <label for="pan_verified">PAN Verified?</label>
+                    <select id="pan_verified" name="pan_verified" class="form-control">
+                        <option value="Yes">Yes</option>
+                        <option value="No">No</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Submit Button -->
+        <div class="section-card" style="text-align: center;">
+            <div class="mb-20">
+                <input type="checkbox" id="terms" name="terms" required>
+                <label for="terms" style="margin-left: 8px;">
+                    I agree to the terms and conditions and confirm that all information provided is accurate.
+                </label>
+            </div>
+            
+            <button type="submit" class="btn" style="max-width: 300px; margin: 0 auto;">
+                <i class="fas fa-paper-plane"></i> Submit Application for Approval
+            </button>
+            
+            <p style="color: #7f8c8d; margin-top: 15px; font-size: 14px;">
+                <i class="fas fa-clock"></i> 
+                Approval decision will be processed immediately using Spark Analytics
+            </p>
+        </div>
+    </form>
+</div>
+
+<script>
+// Credit score indicator
+document.getElementById('credit_score').addEventListener('input', function() {
+    const score = parseInt(this.value);
+    const statusElement = document.getElementById('credit_score_status');
+    
+    if (score >= 750) {
+        statusElement.textContent = 'Excellent';
+        statusElement.style.color = '#27ae60';
+    } else if (score >= 700) {
+        statusElement.textContent = 'Good';
+        statusElement.style.color = '#2ecc71';
+    } else if (score >= 650) {
+        statusElement.textContent = 'Fair';
+        statusElement.style.color = '#f39c12';
+    } else {
+        statusElement.textContent = 'Poor';
+        statusElement.style.color = '#e74c3c';
+    }
+});
+
+// Initialize credit score status
+document.getElementById('credit_score').dispatchEvent(new Event('input'));
+
+// Form submission handler
+document.getElementById('loanApplicationForm').addEventListener('submit', function(e) {
+    console.log('Form submitting...');
+    const submitButton = this.querySelector('button[type="submit"]');
+    if (submitButton) {
+        submitButton.disabled = true;
+        submitButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+    }
+    // Let the form submit normally
+});
+</script>
+{% endblock %}
